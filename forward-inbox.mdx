@@ -1,0 +1,37 @@
+---
+title: "Forward invoices"
+description: "Turn on a private address, forward invoices to it, and approve what should join your subscription list."
+keywords: [forward, invoices, email, Resend, privacy]
+---
+
+Forward invoices and receipts to your private Tally address. Tally reads them on the server and shows them for review. You choose which invoices to add to your subscription list.
+
+## Turn it on
+
+1. Sign in and create a personal API token in **Settings → AI agents**.
+2. Open **Settings → Email** and turn on **Forward invoices**.
+3. Click **Copy** next to your address. It starts with `u-` and ends with `@tallyless.com`.
+
+Use **Regenerate** to replace the address. The old address stops working immediately. Creating, re-enabling or regenerating an address requires an unexpired, unrevoked personal API token. After the token that enabled the address expires, mail still arrives until you revoke that token or turn forwarding off.
+
+## What happens to a forwarded invoice
+
+Tally accepts the message when your full private address is a recipient. When a message names several active Tally addresses, each matching account receives its own review item. It does not require the subject to start with Fwd. Tally sends the sender domain, subject, a short snippet and attachment names to an AI model through OpenRouter to classify the email. To read an invoice, Tally sends an attached PDF or image, or up to 4,000 characters of the email body, to AI through OpenRouter. Today these models are Typesafe Jev (classifying, with Anthropic Claude Haiku as a fallback) and Anthropic Claude Haiku (reading invoices). Marketing and other mail that is not an invoice is dropped.
+
+An invoice or receipt appears under **Recent forwarded items** with the vendor, amount, currency, invoice date and billing cycle Tally read. Approve records an invoice. Recurring receipts for the same vendor and plan link to the existing subscription, and the latest receipt updates its billing details. An unreported price stays unknown. If your account has never had a subscription list, Tally creates one on the first approval. Skip leaves the list unchanged.
+
+Tally does not send a reply.
+
+## What is stored
+
+Tally stores the address and a hash of its token. For admitted mail, it also stores the message ID, sender domain, redacted subject and extracted invoice fields. Forwarding accepts up to 20 messages per hour and 100 per day. Tally tallies excess deliveries in a daily count and saves no review item, subject or sender for them.
+
+Tally clears delivery claims and routing diagnostics in batches after 30 days as new mail arrives or someone opens their review list.
+
+Tally does not store the raw email, the full headers, the HTML, or the attachment bytes after processing.
+
+Resend holds the received message and attachments for 30 days. Tally cannot delete that copy from Resend. If that retention is not acceptable, leave the switch off.
+
+## Turn it off
+
+Turn the switch off to revoke the address and stop processing new mail. Approved subscriptions stay in your list and can be deleted there.

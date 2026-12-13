@@ -4,7 +4,7 @@ description: "Connect Gmail read-only, understand scan progress and history cove
 keywords: [Gmail, email, scan, receipts, progress, reconnect, subscriptions]
 ---
 
-Tally's Gmail subscription scan looks for billing evidence and suggests services to add. It runs on your Mac with read-only access. A connected inbox or an empty result does not establish that every invoice has been collected.
+Tally's Gmail subscription scan looks for billing evidence and suggests services to add. Open **Connect → Gmail** to start a scan with read-only access. Use the web app for recent receipts or the Tally app for Mac to scan further back. Forwarding an invoice to a private address is separate and off until you turn it on. See [Forward invoices](/forward-inbox). A connected inbox or an empty result does not establish that every invoice has been collected.
 
 ## Start a scan
 
@@ -17,9 +17,9 @@ Signing in to Tally with Google does not by itself grant access to Gmail. If Gma
 
 ## Understand progress
 
-The scan checks recent receipts first, covering the last 90 days, then older history up to roughly 400 days. This helps find annual plans. Processing is paced, and a large mailbox can take time.
+The web setup checks recent receipts. The Mac app can scan older history after the recent pass. This helps find annual plans. Processing is paced, and a large mailbox can take time.
 
-An interrupted scan can resume after Tally restarts or reconnects. Keep Tally running and connected to the internet. Background rescans are scheduled about every six hours while the local service runs; they do not run while your Mac is off.
+In the Tally app for Mac, an interrupted scan can resume after Tally restarts or reconnects. Keep Tally running and connected to the internet. After the first scan, Tally checks only for mail that arrived since its last check: when the app opens (at most once a day), once a week while it runs, and whenever you press Rescan. It does not run while your Mac is off.
 
 If a scan is paused, rate-limited or incomplete, retain the findings already shown and follow the retry guidance. A cap or partial history means coverage is incomplete, even if some subscriptions were found. Older receipts can be [imported manually](/importing-invoices).
 

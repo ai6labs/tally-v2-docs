@@ -21,6 +21,14 @@ The extension shows subscriptions explicitly shared with your account. Private M
 
 Use **Manage connections** in the hosted app if you need to revoke a connection and the extension cannot reach the service. Do not paste account tokens or API keys into a chat.
 
-## AI-agent connections
+## Collect team invoices
 
-The current [Tally AI-agent guide](https://app.tallyless.com/guides/connect-ai-agents.html) documents Claude Desktop, Claude Code and Claude on the web. It does not verify a ChatGPT setup flow. Do not assume Chrome extension installation creates a ChatGPT connection.
+1. Open the extension's **Team** tab and sign in to the vendor's billing site in the same Chrome profile.
+2. Choose the vendor and select **Read**. Chrome asks for access to that vendor's site.
+3. Review the results, then select **Download invoices**. A connected extension checks which invoices the team already has and skips duplicates. Open **Invoices** in Tally to review the records that arrive.
+
+The extension uses your vendor sign-in in Chrome. It does not send vendor cookies or sign-in tokens to Tally. Use **Forget** to remove a vendor's results and site access.
+
+If you collect without a Tally connection, the extension saves supported PDFs under `Downloads/Tally Invoices`. The Tally app for Mac can import them from there.
+
+To connect Claude separately, follow [Connect an AI agent](/ai-agents).
