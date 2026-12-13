@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Tally",
-  "description": "Tally shows what you spend on AI this month, in one number. It runs on your Mac.",
+  "description": "Tally shows what you spend on AI this month, in one number. It runs on your Mac and at app.tallyless.com.",
   "colors": {
     "primary": "#0A7A43",
     "light": "#34B894",
@@ -20,7 +20,8 @@
         "pages": [
           "index",
           "install",
-          "first-run"
+          "first-run",
+          "pilot-onboarding"
         ]
       },
       {
@@ -54,7 +55,9 @@
         "pages": [
           "subscriptions",
           "gmail-scan",
+          "forward-inbox",
           "importing-invoices",
+          "spend-history",
           "invoice-troubleshooting",
           "seats-and-usage",
           "understanding-costs"

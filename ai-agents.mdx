@@ -7,6 +7,8 @@ You can let Claude answer questions about your subscriptions and invoices. It us
 
 A screenshot walkthrough is in Tally: **Settings**, then **AI agents**, then **Step-by-step setup guide**. The same guide is at [app.tallyless.com/guides/connect-ai-agents.html](https://app.tallyless.com/guides/connect-ai-agents.html).
 
+MCP (Model Context Protocol) lets an AI app call Tally tools with the permissions you grant. You can start with a read-only connection to ask about subscriptions and missing invoices, then create a separate connection for invoice submissions if you need one.
+
 ## Before you start
 
 - Sign in to Tally. Connections belong to your Tally account.
@@ -28,14 +30,60 @@ Tally fills in the configuration for you. Choose the tab that matches your app:
 
 | App | What you do |
 |---|---|
-| **Claude Desktop** | Download the connector package (it contains no token), unzip it somewhere you will keep, then paste the configuration into Claude Desktop **Settings → Developer → Edit Config**. Replace the example path with the real path to `server.cjs`. Quit Claude Desktop fully and open it again. |
-| **Claude Code** | Paste the HTTP configuration, or run `claude mcp add` with the URL and `Authorization: Bearer tly_…` header Tally shows. If the project's `.mcp.json` is in Git, put `"Authorization": "Bearer ${TALLY_AGENT_TOKEN}"` in the file and set `TALLY_AGENT_TOKEN` in your shell. Do not commit the token. |
-| **Claude on the web** | Add a custom connector with the URL Tally shows, then add the Authorization header it copies for you. |
+| **Claude Desktop** | Easiest: **Download for Claude Desktop** and open the downloaded `.mcpb` bundle. Claude Desktop asks for the connection token and keeps it. Or download the connector package (it contains no token), unzip it somewhere you will keep, then paste the configuration into Claude Desktop **Settings → Developer → Edit Config**. Replace the example path with the real path to `server.cjs`. Quit Claude Desktop fully and open it again. |
+| **Claude Code** | Use **Copy configuration**. The address on screen is shortened; the button copies the full address. Paste that, or run `claude mcp add` with the copied URL and `Authorization: Bearer tly_…`. If the project's `.mcp.json` is in Git, put `"Authorization": "Bearer ${TALLY_AGENT_TOKEN}"` in the file and set `TALLY_AGENT_TOKEN` in your shell. Do not commit the token. |
+| **Claude on the web** | Not verified yet. The app shows a **Tally MCP gateway** address and an Authorization header to copy, but Tally has not tested this path with a signed-in Claude web account, and the gateway has no OAuth sign-in. Use Claude Desktop or Claude Code: those are the supported paths. |
 
 `TALLY_AGENT_TOKEN` is per connection, not a shared account secret. Each agent on each computer should have its own connection. When it expires, create a new connection and replace the token.
 
+## What the agent can do
+
+A read-only connection shows the tools marked **No** below. Turn on **Allow changes and document uploads** to enable the other tools.
+
+| Tool | Needs changes on | What it does |
+|---|---|---|
+| `list_subscriptions` | No | Searches your cloud subscriptions. |
+| `get_spend_summary` | No | Shows your monthly plan costs by currency. |
+| `list_documents` | No | Lists the documents attached through the connection. |
+| `get_document` | No | Opens one attached document, up to 5 MB. |
+| `get_invoice_format` | No | Tells the agent how Tally wants an invoice described. |
+| `list_team_services` | No | Lists the services of a team you own or administer. |
+| `get_team_profile` | No | Checks the connection and shows your team, role and access. |
+| `list_missing_invoices` | No | Lists the invoices your team is still missing, by vendor and month. |
+| `check_known_invoices` | No | Checks which invoices your team already has, so nothing is fetched twice. A local file is checked by its fingerprint; the file itself is not sent. |
+| `list_agent_activity` | No | Lists your tool activity and saved notes. Owners and admins can also request team activity. |
+| `create_subscription` | Yes | Adds a subscription you asked it to save. |
+| `update_subscription` | Yes | Edits a subscription. |
+| `upload_document` | Yes | Attaches a PDF, PNG or JPEG, up to 4 MB, to a subscription. |
+| `delete_document` | Yes | Deletes an attached document you asked it to delete. |
+| `submit_invoice` | Yes | Sends an invoice it read, with the original file up to 4 MB, to **Review**. Works in Claude Desktop and Claude Code with the connector package. |
+| `submit_invoice_link` | Yes | Sends invoice download links on Stripe or the vendor's own site for Tally to fetch into **Review**. |
+| `update_team_service` | Yes | Fills in missing details of a team service. |
+| `save_session_note` | Yes | Saves a short summary and record references after you approve it. |
+
+## Skills
+
+The connector package and the `tally.mcpb` bundle carry eight skills. Claude picks one when your request matches, or you can name it, for example `/tally-report`.
+
+| Skill | Use it when |
+|---|---|
+| `tally-connect` | You want to know whether Tally is connected and what the agent may do. Run it first. |
+| `tally-sort-documents` | You point at a folder, export or inbox dump and want it sorted into invoices, receipts, credit notes, renewal notices and not billing. |
+| `tally-invoices` | You want local invoices read and the ones you pick sent to **Review**. |
+| `tally-collect-invoices` | You want the invoices Tally says are missing found with your AI app's own tools (its Gmail, local files, browser) and sent to **Review**, skipping any your team already has. |
+| `tally-invoice-reconciliation` | You want one month's plans compared with the invoices that cover it. |
+| `tally-subscription-audit` | You want duplicates, renewals in 30 days, plans with no recent receipt and unused seats, with at most three proposed actions. |
+| `tally-usage-efficiency` | You want AI usage for the last 30 days by tool and model against what each plan costs. Needs the local plugin. |
+| `tally-report` | You want a branded report: month close, budget vs actual, software directory, renewal calendar, overlap, cost centres or personal tools. |
+
+## Everything on one page
+
+In the app, **Install & connect** (`/install`) has every setup path on one page: the Mac download, the Chrome extension preview, MCP, the AI plugin with the one-click bundle and the skills. The page ships inside the Mac app, so it works without the web app.
+
+A single `tally setup` command that installs the Chrome extension, the Claude Desktop connector, the Claude Code plugin and the skills in one step is planned. It does not exist yet; the design is in the repository under `docs/setup/one-command-setup.md`.
+
 ## Test and revoke
 
-In a new chat, ask: `List my Tally subscriptions.` Claude asks to use the Tally tool, then lists them.
+In a new chat, ask: `Check my Tally connection.` Claude asks to use the Tally tool and answers in one line: connected, read-only or changes, and how many subscriptions and documents it can see. Then ask for what you need: sort a folder of invoices, audit subscriptions, reconcile a month, or build a report.
 
 **Active connections** on the same Settings page shows each connection, its permissions and its expiry. **Revoke** cuts access on the agent's next request.

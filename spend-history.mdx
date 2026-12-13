@@ -1,0 +1,113 @@
+---
+title: "Import spend history and bank statements"
+description: "Bring a spending spreadsheet and a monthly card statement into Tally, decide the charges no rule covers, read spend by year, month, card and person, and link invoices to charges."
+keywords: [history, import, bank statement, card statement, Leumi, rules, review, spend, invoice link, team]
+---
+
+Use this when you already track software spend in a spreadsheet and want Tally to take over. You import the spreadsheet once. After that you import the card statement each month, decide the few charges Tally does not recognize, and read the totals on the **Spend** tab.
+
+## What you need
+
+| File | What it holds | Format |
+|---|---|---|
+| Your spending spreadsheet | Services, past charges, and the rules that say which merchant belongs to which service | CSV or XLSX |
+| The monthly card statement | The lines the bank charged | Bank Leumi card statement, as the XLS file the bank gives you or as an XLSX |
+
+Tally reads one bank format today: the Bank Leumi card statement. A statement from another bank is refused. Tally does not guess its columns.
+
+## Import your history once
+
+1. On a new Tally, **Overview** shows **Import a spreadsheet or bank statement**. Later, open **Tools & subscriptions**, choose **Manage subscriptions**, then **Add** and **Import a spreadsheet or bank statement**.
+2. Choose your spreadsheet. You can choose several files at once.
+3. Look at **Sheets in this import**. Tally lists every tab with the type it will read it as. A tab whose columns it does not recognise is skipped, and so is an older copy of your services list that has no service ID column. To import a skipped tab, choose it under **File or sheet** and set its **Sheet type**.
+4. Check **Preview import**. It shows how many subscriptions and charges are new, and how many charges are ignored because your sheet or a rule says so. Rows of skipped tabs are not counted.
+5. Choose **Save import**.
+
+If two tabs are set as Services, Tally warns you before you save: each one adds its own subscriptions.
+
+A monthly or yearly service gets its price from its own charges in the import, in the currency it was charged in. For a monthly service the price is the total of all its charges in its latest month, because a plan can be billed as several charges a month; Tally sets it only when the service was also charged the month before, and it does not use a month your file has not finished. For a yearly service the price is its latest charge of the last thirteen months. Tally leaves a service without a price when its cycle is variable or unknown, when those charges are in two currencies, when a yearly service has several charges on its latest day, or when its latest charge is a past year's single January line, which is that year's total and not a price. A priced service also gets a next renewal date, one cycle after its latest charge. It is shown as **estimated**, because it is worked out and not a date the vendor gave.
+
+A monthly service whose latest charge is more than two months before the newest charge in your import, or a yearly one more than thirteen months before it, is not counted. Its price reads **No charge since** and the month, and it gets no renewal date. You can type a price on the subscription at any time.
+
+Tally recognizes the tabs and columns by their headings. You do not map columns by hand. A service keeps the person named in its "used by" column and its AI or advertising mark.
+
+To take an import back, open **Import history** again and choose **Undo batch** next to it.
+
+## Import the bank file each month
+
+1. Open **Tools & subscriptions**, choose **Manage subscriptions**, then **Add** and **Import a spreadsheet or bank statement**.
+2. Choose the card statement file.
+3. Check the preview, then choose **Save import**.
+
+For each line of the statement Tally does one of four things:
+
+| What Tally finds | What happens |
+|---|---|
+| The line is already in Tally | It is skipped. Importing the same file twice adds nothing. |
+| A rule says to ignore it | It is left out. Fuel, food and other non-software lines stay out of your spend. |
+| A rule links it to one service | It is saved as a charge of that service. |
+| A rule offers several services, or no rule fits | It waits in **To review**. It is not counted as spend until you decide. |
+
+A rule matches the merchant name exactly as the bank prints it. Tally never links a line to a service only because the names look alike.
+
+## Decide the charges in To review
+
+Open **Payments** and choose the **To review** tab. Each waiting charge shows the merchant, date, card and amount.
+
+For each charge you can:
+
+- **Assign to a service.** The charge is saved for that service.
+- **Ignore.** The charge is left out of your spend. Ignoring makes a rule, so next month's statement ignores that merchant too.
+- **Create a rule.** Tally suggests the merchant text. Choose **Link to a service** or **Ignore the charge**, and narrow the rule to one card or an amount range if you need to. Tally tells you how many waiting charges the rule decides before you save it.
+
+A rule you make here also decides the same merchant in next month's statement. Rules you made are listed under **Rules you made here**. **Undo** removes the rule and puts the charges it decided back in the queue.
+
+## Read your spend
+
+Open **Payments** and choose the **Spend** tab. It shows only recorded charges, in the currency each was charged in. Tally does not convert currencies here.
+
+- Spend by year, split into software, AI and advertising, with the change from the year before. A year that is not over yet is marked "through" its last month. It is compared over the same months when the year before has them, and shows **Partial year** otherwise.
+- Spend by month for the chosen year.
+- Spend by service.
+- Filters for card, billing cycle and person.
+
+Charges still waiting in **To review** are not included.
+
+Once charges are imported, **Overview** opens with the same numbers: software spend this year with the AI part, the monthly cost of your fixed-price plans, what renews in the next 30 days, the year by month, what needs your attention, and the ten services you spend most on.
+
+## Invoices behind charges
+
+Tally links an invoice to the charge it explains, so you can see which charges have no invoice.
+
+- A link is saved on its own only when one invoice and one statement charge fit each other and no other pair does: the same vendor, the exact amount in the currency of the charge, and a close date.
+- Anything less certain waits under **Invoices to confirm** on the **To review** tab. Examples: the invoice is in dollars and the card was charged in shekels, the document is a monthly statement, the document prints an amount without a currency, or the amount was read by your computer and does not equal a charge exactly.
+- An invoice you add with **Read invoices** is kept as an invoice, with its file on this computer; it never becomes a subscription. If one charge fits, it is linked. If none fits yet, it waits under **Invoices to confirm** and on the **Invoices** page, and is linked when its charge is imported. **Remove invoice** deletes it. These files are not copied to your Tally account.
+- With **Read with AI** on your own key, an invoice the AI check finds no problem with, and that fits exactly one charge, is linked without a click and marked **Linked automatically**. **Unlink** sends it back to **Invoices to confirm**. Everything else waits for you.
+- Receipts the Gmail scan finds work the same way. Choosing **Add** on a found service keeps its receipts as invoices and links each to its charge; it does not add a subscription. A receipt that no charge fits waits under **Invoices to confirm**.
+- On the **Transactions** tab each charge shows its invoice, or **No invoice**. **Unlink** removes a link, and Tally does not offer that pair again.
+- The **Spend** tab says how many charges of the year have no invoice yet.
+
+Tally never works out a currency. An amount printed with a bare "$" and no currency name is kept as "currency not printed" until you confirm it.
+
+## For a team
+
+You can save an import to a team instead of to this computer: choose the team in **Import history**. Then:
+
+- **The screens are on the Team page.** A team owner or admin sees **Imported charges** there, with the review queue, recorded spend and the charges that have an invoice. The **Payments** tabs described above show this computer's own data, not the team's.
+- **Other members** see only the team's imported spend by year.
+- **What the server stores.** For a team, Tally's server keeps each imported statement line, including the merchant text as the bank printed it and the last four digits of the card. It does not keep the full card number; the statement file itself is not uploaded.
+- **Invoices.** Team links use the invoices already saved for the team. The shekel amount of a dollar invoice and the "currency not printed" case are not available for a team yet, so those invoices wait for you to confirm.
+
+## Seats of a team plan
+
+Where a plan's description states a price per user, for example "30$ per user" or "25$ / 125$ per user (regular / premium)", Tally divides the plan's latest month of charges by that price and shows the calculation. You can change the prices on the plan.
+
+Choose **Import members** on the plan, or under **Payments → Seats & savings**, and give the members list your admin console exports, or paste its members table. Match the columns (email, role or tier, last active, status) and, for a plan with tiers, which price each role pays. Tally keeps only each member's role, last-active date and whether they are invited, with a one-way code of the email. Names and emails are not kept, and nothing is sent anywhere.
+
+Tally then shows the paid seats, the members active in the last 30 days, the unused seats and about what they cost a month: on the plan, under **Seats & savings**, in the **Unused seats** card and on **Overview** while the list is less than 45 days old.
+
+## What is not covered yet
+
+- **Seats from the admin consoles themselves.** For a team plan Tally counts the paid seats from your charges and the per-seat price in the plan's description, and reads who is active from a members list you import (see below). It does not connect to Claude Team or ChatGPT Business.
+- **Other banks.** Only the Bank Leumi card statement is read.
+- **Currency conversion** on the Spend tab.

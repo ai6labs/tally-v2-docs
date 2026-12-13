@@ -1,0 +1,98 @@
+---
+title: "Pilot: get started"
+description: "For teams invited to the Tally pilot: install, sign in, join your team, connect Gmail and connect your AI, in about ten minutes."
+---
+
+You were invited to try Tally with your team. This page takes you from the invite to a working setup. You can use the web app at [app.tallyless.com](https://app.tallyless.com), the Mac app, or both. They share one account.
+
+## 1. Install the Mac app (optional)
+
+1. Download `Tally-<version>.dmg` from the link in your invitation. During the pilot that link may be a test version that is not on the public page yet. Without one, use the [latest release](https://github.com/ai6labs/tally-releases/releases/latest); it is public, and you do not need a GitHub account.
+2. Open the file and drag Tally to **Applications**.
+3. Open Tally once. It is not notarised by Apple yet, so macOS stops it. Go to **System Settings → Privacy & Security**, scroll down, choose **Open Anyway** next to the Tally message, then confirm **Open**. You only do this once.
+
+To check the download first, see [Install Tally](/install).
+
+### Start fresh on a Mac that ran Tally before
+
+Your Mac keeps its own Tally data: usage history and the setup steps you finished. To go through setup again, quit Tally and run this in **Terminal**, then open Tally:
+
+```bash
+rm -f ~/.tally/tally-first-run.json ~/.tally/tally-consent.json
+```
+
+To remove all local Tally data as well (usage history, settings, saved files), sign out in Tally first, quit it, then run:
+
+```bash
+rm -rf ~/.tally ~/.tokentracker ~/Library/Application\ Support/Tally
+defaults delete cloud.ai6labs.tally 2>/dev/null
+```
+
+This deletes data on this Mac only. Your Tally account and what you saved to it stay.
+
+## On your phone
+
+Open [app.tallyless.com](https://app.tallyless.com) on your phone and sign in with the same account.
+
+- **iPhone (Safari):** tap **Share**, then **Add to Home Screen**.
+- **Android (Chrome):** tap **⋮**, then **Install app**.
+
+Tally then opens from its own icon. Reviewing found invoices works well one-handed: open **Invoices → To review**, tap a finding to see it, set its type and approve or skip it.
+
+## 2. Sign in
+
+Sign in on the web app or from the Mac app with the email address your invite was sent to. Google sign-in works. Signing in with Google does not give Tally access to your Gmail; that is a separate step below.
+
+## 3. Join your team
+
+- **From the email:** open the invite link while signed in, and choose **Join team**.
+- **With a copied link:** open **Team**, choose **Have an invite? Join a team**, paste the link, and choose **Join team**.
+
+Each link works once and expires. If yours stopped working, ask the person who invited you for a new one.
+
+Joining shares nothing yet. Your subscriptions stay yours, and sharing your usage stays off until you turn it on. See [Team](/team).
+
+## 4. Connect Gmail
+
+1. Open **Invoices** in the sidebar and choose **Connect Gmail**.
+2. Pick your Google account.
+3. Tally's Google app is still in testing, so Google says it has not verified the app. Choose **Continue**.
+4. Allow the read-only Gmail permission Google asks for. Tally cannot read your mail without it.
+5. Back in Tally, the scan looks for invoices and receipts. A moving bar shows that it is still working.
+6. Findings wait under **Invoices → To review**, each with the service's logo. For each one, check its type: a **subscription** (and how often it renews) or a **one-time purchase**. Change it if Tally guessed wrong, then **Approve**. Skip anything that isn't yours.
+
+If Google says access is blocked, your Google account may not be on the pilot list yet, or your company's Google Workspace may not allow the app. Send the exact Google message to the person who invited you.
+
+## 5. Add the Chrome extension (optional)
+
+The extension lets you review the SaaS tools you use in Chrome and save them to Tally. It never sends your browsing history.
+
+1. Mac disk images from version 2.5.0 beta 2 include **Tally Chrome Extension.zip**: drag it to a folder you will keep and unzip it. Or [download it](https://app.tallyless.com/downloads/tally-chrome-extension.zip).
+2. In Chrome, open `chrome://extensions`, turn on **Developer mode**, and choose **Load unpacked**.
+3. Pick the unzipped folder (the one with `manifest.json`).
+4. Open the extension and choose **Connect to Tally**.
+
+More detail: [Install the Chrome preview](/chrome-extension).
+
+## 6. Connect your AI (optional)
+
+Let Claude Code or Cursor answer questions about your spend, and bring in your history.
+
+1. Open **Settings → Connect your AI** and pick your app.
+2. Choose **Create connection**. The token (it starts with `tly_`) is shown once, so copy it now.
+3. **Claude Code:** run the copied command in your terminal. **Cursor:** add the copied configuration to your Cursor `mcp.json` file.
+
+### Share your history through your AI
+
+Turn on **Allow changes and document uploads** when you create the connection. Then ask your AI, for example:
+
+- `Add my past subscriptions to Tally. Ask me before saving each one.`
+- `Read the invoices in ~/Downloads/invoices and send each one to Tally for review.`
+
+Subscriptions are saved straight away after you agree. Invoice files go to **Invoices → To review**, where you check and approve them as above. Sending invoice files needs the Claude Desktop connector package. See [Connect an AI agent](/ai-agents).
+
+The server address is `https://mcp.tallyless.com/mcp`. ChatGPT cannot sign in to Tally yet. More options, including Claude Desktop: [Connect an AI agent](/ai-agents).
+
+## Get help
+
+Reply to your invite email. Tell us what you expected and what happened; a screenshot helps. Please leave out invoice amounts or other private details you do not want to share.
