@@ -1,0 +1,106 @@
+---
+title: "Why won't a connection work?"
+sidebarTitle: "Connection problems"
+description: "What each Connect message means and how to fix it: key format, rejected keys, failed checks, Privacy settings, the Keychain and environment variables."
+keywords: [connect, key rejected, admin key, failed check, keychain, environment variable, not connected]
+---
+
+When you click **Connect**, Tally does one read-only check with your key before it saves anything. If the check fails, nothing is saved and the card shows a message. Find that message below. Cards under **Billing** use the second table, except for sample data. A gateway card that says "Adds the requests that go through … to your usage" before you connect, and shows **Update now** after, has its own messages: see [gateway troubleshooting](/gateways#troubleshooting). All other cards use the first table.
+
+## Where a key connection can fail
+
+When you paste a key on a **Plans and limits** card, Tally checks these things. The first check that fails tells you what to fix.
+
+1. **No environment variable sets this key.** If one does, Tally uses it and saves nothing.
+2. **The key looks like a key.** Tally checks the length and that it has no spaces. If the key does not start the way this provider's keys usually do, Tally only warns you and still tries it.
+3. **The other fields are filled in.** Some connections also need a setting such as a **Team ID**, or a name for an extra account.
+4. **This setting is on.** Some connections need a switch in [Privacy](/privacy) or an opt-in on the card.
+5. **The provider accepts the key.** The provider checks that the key is real and active.
+6. **The key can read the data.** Some providers only let a key with a certain role or permission read usage, a balance or limits. Where Tally knows it, the card links to the provider's key page.
+7. **Tally saves the key.** The key goes into the macOS Keychain. Most connections use a private file on this Mac when the Keychain cannot be used. A few only use the Keychain, and then the key is not saved.
+
+## Messages on the Connect screen
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| That doesn't look like a key. Copy all of it. | The text is too short, too long or has spaces. | Copy the whole key again from the provider. Keys are 8 to 4096 characters with no spaces. |
+| That doesn't look right. It should start with … | The text is not a whole key (too short, too long or has spaces), and it does not start the way this provider's keys do. | Copy the whole key again from the provider's key link on the card. Check that it is the right kind, for example an admin key and not a normal API key. |
+| This Atlassian key can see several organizations. Enter the organization ID and try again. | The key can read more than one organization. | In Atlassian Administration, choose the organization you want to connect. Copy its ID into the Organization ID field in Tally. |
+| Check the address or ID and try again. | A setting beside the key is missing or not valid, such as a **Team ID** or **Base URL**, or an account name is empty or already used. | Fill in every field. Give each extra account a different name. |
+| The key didn't work. Check it and try again. | The provider rejected the key. | Check that the key is active and was not revoked. For billing, use an admin key from an account that can see billing. |
+| The check failed, so nothing was saved. Try again soon. | The provider did not answer the check. It may be busy or down, the network may be off, or the key may not have access to this data. | Wait a few minutes and try again. If it keeps failing, check the key's permissions on the provider's site. |
+| This service can't be checked, so it can't connect. | The provider has no way to read usage with a key. | Nothing to fix. Track this service from receipts or [Gmail](/gmail-scan) instead. |
+| Turn on the unofficial connection first. | This provider can only be read through an address it does not document. | Turn on the switch on the card if you accept that it may break. It is off by default. |
+| This is off in Settings > Privacy. Turn it on there first. | The kind of reading this connection needs is switched off. | Turn on the matching switch in [Privacy](/privacy), then connect again. |
+| The Keychain isn't available, so the key wasn't saved. | This connection only stores keys in the macOS Keychain, and the Keychain could not be used. | Unlock your Mac and try again. If it still fails, restart the Tally app. |
+| Tally couldn't find the 1Password CLI (op), so it couldn't read the op:// reference. | The key field holds a 1Password reference, and Tally found no `op` command line tool in the usual install folders or on PATH. | Install the 1Password CLI and turn on its desktop app integration, then click **Connect** again. Or paste the key itself. |
+| 1Password couldn't read that op:// reference. Check the vault, item and field names, and that 1Password is unlocked. | The 1Password CLI ran but returned no key: a wrong name in the reference, 1Password is locked, or you declined the unlock prompt. | Copy the reference again with **Copy Secret Reference** in 1Password, unlock 1Password, and click **Connect** again. |
+| This key is already set outside Tally. Remove it there first. | An environment variable already supplies this key or setting (such as **Team ID** or **Base URL**), so a saved value would never be used. | Keep using the environment variable, or remove it and save the value here. |
+| Too many accounts for this service. Remove one first. | This provider already has 50 accounts. | Remove an account you no longer use. |
+| This is not connected yet. Connect it first. | **Test** or a settings change was used on a connection with no saved key. | Click **Connect** first. |
+| This tool was not found on this Mac. | Tally could not find the tool's files. | Install and open the tool once, then click **Fix** again. |
+| Tally can't fix this. Run the tool's own setup again. | Tally cannot add this tool's hook. | Run the tool's own setup or sign-in, then check the card again. |
+| Tally doesn't change tool settings while running unattended. | Tally was started for automated runs (`TALLY_UNATTENDED=1`), so it does not change other tools. | Start Tally normally, without that variable, then click **Fix**. |
+| This is sample data, so changes are not saved. | You are looking at sample data. | Click **Turn off sample data** on the banner, then connect. |
+| This connection can't do that. | This connection does not offer that action, for example extra accounts. | Use the actions shown on the card. |
+| Tally doesn't know this connection. Reload and try again. | The page is out of date. | Reload the page. |
+| This account is gone. Reload and try again. | The account was removed, for example in another window. | Reload the page. |
+| This page lost its link to Tally. Reload it. | The page lost its connection to the Tally app. | Reload the page. If it keeps happening, restart the Tally app. |
+| That did not work. Try again. | Tally could not finish the request, and has no more exact message for it. It can mean the Tally app stopped, the network dropped or the provider sent an error Tally does not name. | Check that the Tally app is running, wait a few minutes and try again. If it keeps failing, contact support. |
+
+## Messages on Billing cards
+
+Billing cards read what a provider charges you, with an admin key or the provider's own command-line tool.
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Paste an admin API key. | The key field is empty or the text is not a key. | Paste the whole admin key from the provider. |
+| Check the settings above and try again. | A setting the card needs is missing or not valid, such as a GitHub organization, an AWS profile or a billing table. | Fill in the settings on the card, then connect again. |
+| The provider rejected the key. Check that it is an admin key with read access. | The provider did not accept the key, or the key cannot read billing. | Create an admin key with read access to billing, then connect again. |
+| The key works, but it lacks the permission this read needs. Use an organization admin key, or a GitHub token with the manage_billing:copilot or read:org scope. | The account the command-line tool is signed in with cannot read billing. This happens on AWS and Google Cloud cards. | Give that AWS profile or Google Cloud account permission to read billing (Cost Explorer, or the BigQuery billing table), then connect again. |
+| GitHub did not find Copilot seats for that organization. | The organization name is wrong or has no Copilot seats. | Check the organization name on the card. |
+| The command-line tool is not installed. Install the AWS CLI v2, or the Google Cloud SDK for bq. | This connection reads through the AWS CLI or the Google Cloud SDK. | Install the tool the message names, then connect again. |
+| The command-line tool failed. Check that it is signed in on this computer. | The tool is installed but could not read billing. | Sign in with the tool in Terminal, then connect again. |
+| This bill is not in US dollars, so Tally does not count it. | Tally counts billing in US dollars only. | Nothing to fix on the card. Track this bill from its invoices instead. |
+| The provider is rate limiting requests. Tally will retry later. | The provider asked Tally to slow down. | On a connected card, wait: Tally tries again by itself. If this appeared when you clicked **Connect**, nothing was saved: wait a few minutes and click **Connect** again. If you typed a key, the field was cleared, so paste it again first. |
+| The provider did not respond. Tally will retry later. | The provider did not answer after several tries. | On a connected card, wait: Tally tries again by itself. If this appeared when you clicked **Connect**, nothing was saved: wait a few minutes and click **Connect** again. If you typed a key, the field was cleared, so paste it again first. |
+| The sync failed. Tally will retry later. | The last read did not finish. | On a connected card, wait: Tally tries again by itself. If this appeared when you clicked **Connect**, nothing was saved: wait a few minutes and click **Connect** again. If you typed a key, the field was cleared, so paste it again first. |
+| The provider sent a response Tally could not read. | The provider's answer was not in the expected form. | Try again later. If it keeps happening, contact support. |
+| The provider rejected the request. | The provider refused the read for a reason other than the key. | Check the key's role and the settings on the card, then try again. |
+| The provider returned more data than one sync reads. | The billing history is larger than one read covers. | Contact support. |
+| Your system's secure key store is unavailable. The key was not saved. | The Keychain could not be used. | Unlock your Mac and try again. If it still fails, restart the Tally app. |
+| Tally couldn't find the 1Password CLI (op), so it couldn't read the op:// reference. | The key field holds a 1Password reference, and Tally found no `op` command line tool in the usual install folders or on PATH. | Install the 1Password CLI and turn on its desktop app integration, then click **Connect** again. Or paste the key itself. |
+| 1Password couldn't read that op:// reference. Check the vault, item and field names, and that 1Password is unlocked. | The 1Password CLI ran but returned no key: a wrong name in the reference, 1Password is locked, or you declined the unlock prompt. | Copy the reference again with **Copy Secret Reference** in 1Password, unlock 1Password, and click **Connect** again. |
+| The key is missing from your system's secure key store. Connect again. | The saved key is no longer in the Keychain. | Click **Disconnect**, then **Connect** with the key. |
+| The saved key is not the one this connection was made with, for example after a key change in 1Password. Connect again to start fresh. | The key in the Keychain or 1Password changed after you connected, or an earlier reconnect did not finish. | Click **Disconnect**, then **Connect** with the key you want to use. |
+| Connect this provider first. | The connection was removed, for example in another window. | Reload the page, then click **Connect**. |
+| Only the account owner can change this connection. | You are not the owner of this Tally account. | Ask the account owner to make the change. |
+| This billing connection changed while the request was running. | The connection was changed in another window or by another request. | Reload the page and try again. |
+| Tally could not finish removing this billing connection. Try again. | Disconnecting stopped part way. | Click **Disconnect** again. |
+| Tally could not finish updating the stored billing credential. Try again. | Saving the key stopped part way. | Connect again. |
+| Unknown connector. | The page is out of date. | Reload the page. |
+| The request failed. Try again. | Tally could not finish the request, or the provider sent an error Tally does not name, such as a billing report that is not ready or a feature turned off on the provider's side. | Check that the Tally app is running, then try again. If it keeps failing, check the billing settings on the provider's site and contact support. |
+
+## Use a 1Password reference instead of the key
+
+If you keep keys in 1Password, paste a secret reference such as `op://Work/OpenAI admin/credential` into the key field instead of the key. In 1Password, open the item, click the field's menu and choose **Copy Secret Reference**. Tally saves the reference, not the key, and asks the 1Password CLI for the key when it needs it. It keeps the key in memory for up to a minute between reads.
+
+When you rotate a key in 1Password, a **Connect** card picks up the new key on its own. A **Billing** card stops with "The saved key is not the one this connection was made with", because Tally cannot tell a rotated key from a key for another organization. Click **Disconnect**, then **Connect** with the same reference.
+
+Gateway keys take the key itself, not a reference.
+
+You need the [1Password CLI](https://developer.1password.com/docs/cli/get-started/) with its desktop app integration turned on. 1Password may ask you to unlock it when Tally reads. The **Starts with** hint is not checked for a reference.
+
+## A connection worked before but shows an error now
+
+The card shows **Error** when the last read failed. Earlier figures stay visible.
+
+- Read again: click **Test** on a **Plans and limits** card, **Sync now** on a **Billing** card (**Test key** only checks the key), **Update now** or **Test** on a gateway card, whichever it shows.
+- If the provider rejected the key, it may have been revoked or expired. Create a new key, then replace it the way it was added:
+  - **Key pasted in Tally:** **Disconnect**, then **Connect** with the new key.
+  - **Key from an environment variable:** update the variable, then restart the Tally app.
+  - **[Gateway](/gateways) sign-in:** sign in again from its card. For a harness key, connect again with a new harness key.
+
+## Still stuck
+
+Contact support with the provider's name, the message you see and the time it happened. On a Billing card that shows a problem, click **Copy details for support** under the message and paste the text into your request: it lists the connection, the problem code and the read times, and never the key. Never send the key itself.

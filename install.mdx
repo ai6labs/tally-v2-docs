@@ -1,13 +1,17 @@
 ---
 title: "Install Tally"
-description: "Download Tally for your Mac, verify its checksum, and install the app."
+description: "Download Tally for Mac or Windows, verify its checksum, and install the app."
 ---
 
-The Tally app for Mac is available now. The Tally app for Windows is planned. Use [Tally on the web](https://app.tallyless.com) from Windows today.
-
-Open [Install & connect](https://app.tallyless.com/install) and choose **Download for Mac**. Sign in to GitHub with access to the private Tally repository, then download the DMG and its `SHA256SUMS` file.
+Sign in to GitHub with access to the private Tally repository. Open [Install & connect](https://app.tallyless.com/install) and choose **Download for Mac** or **Download for Windows**. For the SHA256SUMS file, open the latest stable release via **Release notes and checksums**.
 
 For the Chrome preview, Claude Desktop MCP bundle, Claude Code plugin or a ZIP of the skills, use [Install & connect](https://app.tallyless.com/install).
+
+To use Ask Tally in Slack, open the [Slack tab in Install & connect](https://app.tallyless.com/install?tab=slack) after your workspace admin installs the app. Follow the [steps to link your account](/assistant#ask-tally-in-slack).
+
+## Install on Windows
+
+On 64-bit Windows 10 or 11, download Tally-Setup.exe and SHA256SUMS from the same release. In PowerShell, run `Get-FileHash "$HOME\Downloads\Tally-Setup.exe" -Algorithm SHA256` and compare the result with the installer hash in SHA256SUMS. If they match, run the installer.
 
 ## Install by hand
 

@@ -43,6 +43,7 @@ A read-only connection shows the tools marked **No** below. Turn on **Allow chan
 | Tool | Needs changes on | What it does |
 |---|---|---|
 | `list_subscriptions` | No | Searches your cloud subscriptions. |
+| `list_discovered_tools` | No | Lists tools you reviewed and saved from Chrome Discover. Older saves without a Discover label appear only in the full subscription list. Your agent cannot see browsing history or unsaved suggestions. |
 | `get_spend_summary` | No | Shows your monthly plan costs by currency. |
 | `list_documents` | No | Lists the documents attached through the connection. |
 | `get_document` | No | Opens one attached document, up to 5 MB. |
@@ -79,6 +80,8 @@ The connector package and the `tally.mcpb` bundle carry eight skills. Claude pic
 ## Everything on one page
 
 In the app, **Install & connect** (`/install`) has every setup path on one page: the Mac download, the Chrome extension preview, MCP, the AI plugin with the one-click bundle and the skills. The page ships inside the Mac app, so it works without the web app.
+
+For questions in Slack, use [Ask Tally in Slack](/assistant#ask-tally-in-slack). You link your Tally account from the direct message. MCP tokens are for the Claude connections described in this guide.
 
 A single `tally setup` command that installs the Chrome extension, the Claude Desktop connector, the Claude Code plugin and the skills in one step is planned. It does not exist yet; the design is in the repository under `docs/setup/one-command-setup.md`.
 

@@ -20,6 +20,7 @@ Open **Settings**, then **Privacy**. Each reader is a switch. Turn a switch off 
 | Let my AI apps read my subscriptions and spend through `tally mcp` | Off | Lets an AI app read your subscriptions and spend. Read-only. |
 | Let my AI apps read my usage totals through `tally mcp` | Off | Lets an AI app read usage totals. Read-only, separate from subscriptions and spend. Not a savings number. |
 | Send anonymous statistics and error reports | Off | See [What leaves your Mac](#what-leaves-your-mac). |
+| Forward invoices to a private address | Off | Mail you forward is processed on Tally's server. Resend holds a copy for 30 days. Tally keeps the extracted fields. Nothing is added to your subscription list until you approve. |
 
 The Privacy section also has an **Access log** tab: every read, skip, switch change, export and delete, with names only, never contents.
 
@@ -28,6 +29,8 @@ The Privacy section also has an **Access log** tab: every read, skip, switch cha
 If you are in a team, the Privacy section has a **Team sharing** part with one switch per team: **Share my usage totals**. It is off by default. When it is on, only your token and cost totals count toward the team total. Never prompts, messages or anything per message. Team totals stay hidden until enough people share (five by default), so nobody's numbers can be picked out. The same switch is on the **Team** page.
 
 Team owners can share their subscriptions with the team. Only the name, plan, seats, price and renewal date of each subscription leave their Mac. Subscriptions marked personal, payment methods and invoices are not shared with the team. Your own approved invoice PDFs still copy to your Tally cloud unless you turn **Sync documents and saved invoices to your account** off. That copy is for your account, not for the team.
+
+A spend history you import for a team is saved on Tally's server for that team. For a card statement this includes each line's merchant text as the bank printed it, its date and amount, and the last four digits of the card. The statement file itself is not uploaded. Team owners and admins can read and undo the import; other members see yearly totals. See [Import spend history and bank statements](/spend-history).
 
 ## What stays on your Mac
 
@@ -69,6 +72,7 @@ Project names, paths and session details are never uploaded. Billing keys and th
 - **LLM gateway:** if you connect one, Tally reads its usage from the gateway address you entered, about every 15 minutes while Tally is running. It sends the gateway key and nothing else. See [Connect an LLM gateway](/gateways).
 - **Team:** if you create or join a team, the team list, members, roles and invites are kept by Tally's online service. Your usage totals are shared only while your **Share my usage totals** switch is on. An owner's subscriptions are shared only after they choose **Share my subscriptions**. When you invite someone by email, Tally's online service sends that address one email with your display name together with your sign-in email address, the team name, and the single-use invite link. See [Teams](#teams).
 - **Anonymous statistics** (off by default). If you turn on **Send anonymous statistics and error reports**, Tally sends a heartbeat at most once a day (app version and operating system), page views and a few feature events, and error reports. It never includes your name, your files, token counts or prompts.
+- **Forward invoices** (off by default). If you turn it on, Tally creates a private receive-only address. Mail you forward is processed on Tally's server. Resend holds a copy for 30 days, and Tally cannot delete that copy early. Tally keeps the extracted fields. Nothing is added to your subscription list until you approve. See [Forward invoices](/forward-inbox).
 
 To block statistics for good, open `~/.tally/tracker/config.json` in a text editor, set `"telemetry": false`, then restart Tally.
 

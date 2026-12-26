@@ -19,22 +19,34 @@
         "group": "Getting started",
         "pages": [
           "index",
+          "getting-started",
           "install",
           "first-run",
-          "pilot-onboarding"
+          "whats-new"
         ]
       },
       {
         "group": "Using Tally",
         "pages": [
           "dashboard",
-          "team",
           "connecting-sources",
           "invoices",
           "ai-agents",
           "gateways",
           "limits-and-budgets",
           "assistant"
+        ]
+      },
+      {
+        "group": "Working with a team",
+        "pages": [
+          "team",
+          "team-admin",
+          "team-member",
+          "expense-owner",
+          "month-close",
+          "team-finance",
+          "team-auditor"
         ]
       },
       {
@@ -47,7 +59,8 @@
       {
         "group": "Help",
         "pages": [
-          "faq"
+          "faq",
+          "connection-troubleshooting"
         ]
       },
       {
@@ -79,5 +92,11 @@
       "chatgpt",
       "claude"
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/pilot-onboarding",
+      "destination": "/getting-started"
+    }
+  ]
 }
