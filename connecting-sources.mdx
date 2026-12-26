@@ -18,7 +18,7 @@ Tally reads the usage logs that your AI tools already write. It supports 47 tool
 
 Some tools need a small hook, which Tally installs for them. If a tool keeps its data in an unusual folder, Tally may not find it. See the [FAQ](/faq).
 
-To see every tool Tally found, open **Connect**, and look under **Found on this Mac**. A tool whose hook is not in place shows **Hook missing**. Click **Repair** and Tally puts that one tool's hook back. For a few tools Tally cannot add the hook for you; the tile then asks you to run the tool's own setup again.
+To see every tool Tally found, open **Connect**, and look under **Found on this Mac**. A tool whose hook is not in place shows **Not tracking**. Click **Fix** and Tally puts that one tool's hook back. For a few tools Tally cannot add the hook for you; the tile then asks you to run the tool's own setup again.
 
 You can turn tool detection and log reading off in [Privacy](/privacy).
 
@@ -78,6 +78,8 @@ Good to know:
 - **Extra fields.** Some services need one more setting beside the key, such as a **Team ID**, or a **Base URL** for a gateway you host yourself. Tally tests the key with that setting before it saves either.
 - **Test** runs the read again with the saved key. **Disconnect** removes the saved key from this Mac.
 - **Set by an environment variable.** If a key comes from an environment variable, Tally uses it and saves nothing. Remove the variable to change the key here.
+
+If a connection shows a message or **Error**, see [Connection problems](/connection-troubleshooting).
 
 ## Browser sign-ins
 

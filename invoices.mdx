@@ -5,9 +5,32 @@ description: "Where Tally keeps invoice PDFs, what is copied to your Tally cloud
 
 Open **Invoices** in the web app. **Ledger** shows saved documents, **Review** holds findings to check, and **Sources** shows ways to bring in invoices. In a team workspace, owners and admins can open **Needs an invoice** to find charges without a matching document.
 
-<Frame><img src="/images/screens/december/invoices.png" alt="The December Invoices ledger with sample data" /></Frame>
+<Frame><img src="/images/screens/december/invoices.png" alt="The Invoices ledger with sample data" /></Frame>
 
 The Tally app for Mac can save PDFs found in Gmail receipts or imported from files.
+
+## Review what Tally found
+
+1. Open **Subscriptions** and choose the **to review** link. It appears when something is waiting. If the link isn't there, search for **invoices** and open **Review**. **Scan now** checks for new receipts once you have connected Gmail under **Connect**.
+2. Select a row to see its details. For a Gmail receipt, check how often it's charged, or choose **One-time purchase**. If Tally couldn't tell, choose before you approve. A forwarded invoice has no type to choose, so Tally sets it.
+3. **Approve** saves the finding. **Skip** leaves it out. Refunds can't be approved.
+4. To decide several at once, use **Approve all subscriptions** or **Skip all one-time**.
+
+After your first decision, Tally shows your progress, such as **1 of 5 reviewed**. A message names what was added or skipped. Approving and skipping have no **Undo**, so open a row first if you're unsure. **Added** and **Skipped** keep the decided items.
+
+<Frame><img src="/images/screens/december/review-progress.png" alt="One of five invoices reviewed, with the message Added Claude Max" /></Frame>
+
+When nothing is waiting, choose **See my subscriptions** to check the new monthly total.
+
+<Frame><img src="/images/screens/december/review-done.png" alt="All five invoices reviewed, with a button to see subscriptions" /></Frame>
+
+## Find missing team invoices
+
+As a team owner or admin, open **Invoices → Needs an invoice**. The bar shows how many of the month's charges have one. Choose **Ask** and the owner's name, or **Ask for invoice** if no owner is known, to get a message you can send. The row menu has more options.
+
+If an imported charge isn't company spend, choose **Not relevant** in its row menu. You can **Undo** it from the message. Changing an imported charge's service in this table has no **Undo**; choose the earlier service again instead.
+
+<Frame><img src="/images/screens/december/invoices-missing.png" alt="Five of eight December charges have an invoice, with three still missing" /></Frame>
 
 ## On this Mac
 
@@ -36,7 +59,7 @@ On the web, open **Invoices → Ledger**. In the Tally app for Mac, you can also
 - lists **By month** or **By service**,
 - **Invoice** and **Receipt** chips to download a PDF,
 - **Open in Gmail**, and
-- **Review details**, which corrects date, amount, currency or status on this Mac. The PDF itself is not changed.
+- **Review details**, which corrects date, amount, currency or status on this Mac. The PDF itself is not changed. After a first correction you can **Undo** it from the message. Later, choose **Use the found details** to go back to what Tally read.
 
 **Download all PDFs** and **Export CSV** sit above the list.
 

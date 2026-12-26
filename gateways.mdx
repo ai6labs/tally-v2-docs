@@ -83,9 +83,21 @@ With a harness key, the view shows **Gateway totals** only.
 
 ## Sync and key expiry
 
-Tally reads the gateway about every 15 minutes while it is running. **Sync now** reads it straight away. Tally keeps the last 90 days of requests.
+Tally reads the gateway about every 15 minutes while it is running. **Update now** reads it straight away. Tally keeps the last 90 days of requests.
 
 The sign-in key expires 30 days after it was last used, and each sync counts as use. The gateway also sets a hard limit of 90 days from the sign-in. After that the card shows **Needs sign-in**. Click **Sign in again** and approve in the browser. Your stored requests are kept when you sign in to the same gateway and account.
+
+## Add a custom source
+
+Use a custom source for an HTTP endpoint that reports token usage and that Tally has no reader for, such as an in-house proxy. In the Tally app, open **Connect**, then **More services**; the custom sources and the **Add a custom source** card are at the end of that list.
+
+1. **Endpoint and key.** Give the source a name, its base address (for example `https://usage.example.com`), and its key. Choose how the key is sent: `Authorization: Bearer`, or a named header such as `x-api-key`. Paste the key itself; a 1Password reference is not accepted here.
+2. **How the response maps to tokens.** Pick a response shape: a spend-log proxy, an activity list or a daily usage list. Or choose **Your own mapping** and enter the path and the field paths as JSON Pointers, such as `/usage/prompt_tokens`. Answer the two questions: does the input count include cached tokens, and does the output count include reasoning tokens. Tally counts cached tokens apart, so a wrong answer changes the cost.
+3. **Preview, then save.** **Preview** reads the last 7 days once and shows the first rows as Tally would count them, plus how many rows it skipped and why. Nothing is saved until you click **Save**, and **Save** stays off until the preview found rows.
+
+After saving, the source works like a gateway: Tally reads it about every 15 minutes, and its usage appears on Home and AI usage under the name you gave it. When the endpoint reports no cost, Tally prices the tokens from the model name and shows the result as an estimate. A model Tally has no price for shows no cost, never $0.
+
+Tally only sends GET requests to the one path you entered, never follows a redirect, and stops at 2 MB per response, 50 pages or 10,000 rows per read. It keeps the mapped numbers and the model name, never the raw response. You can add up to 10 custom sources. **Disconnect** removes the source, its key and its rows.
 
 ## Troubleshooting
 
@@ -97,9 +109,9 @@ The sign-in key expires 30 days after it was last used, and each sync counts as 
 |---|---|---|
 | **Ready** | The last sync worked. | Nothing. |
 | **Needs sign-in** | The gateway rejected the key. It expired or was revoked. | Click **Sign in again**. |
-| **Error** | The last sync failed. The card shows why under "Last sync problem". | Tally retries by itself, first after 5 minutes and then less often, up to every 6 hours. Or click **Sync now**. |
+| **Error** | The last sync failed. The card shows why under "Last sync problem". | Tally retries by itself, first after 5 minutes and then less often, up to every 6 hours. Or click **Update now**. |
 | **Clock offset** | The gateway's request times are in the future compared with this Mac's clock. Nothing was saved. | Check the date and time on this Mac. Then check the gateway server: it must run in UTC. A server set to another time zone gives this status, or puts requests in the wrong hour. |
-| **Stale** | No sync has worked for 48 hours. | Check that the gateway is running and reachable, then click **Sync now**. |
+| **Stale** | No sync has worked for 48 hours. | Check that the gateway is running and reachable, then click **Update now**. |
 
 **The sign-in was not approved in time.** Click **Connect** again. The approval must be done in a browser on this Mac, because the gateway sends the answer back to Tally on this Mac.
 

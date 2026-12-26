@@ -5,6 +5,12 @@ description: "Review invoices, understand your plan amounts and saved evidence, 
 
 Open **Ask Tally** in the app navigation, or visit [Ask Tally](https://app.tallyless.com/assistant). The assistant uses your current personal account or device scope. Signing in enables AI and private account storage. A team page does not grant access to teammates' private invoices.
 
+**Ask Tally** answers questions about your own numbers. The **Help** menu holds the docs.
+
+## What to expect
+
+Ask Tally keeps replies short and focused on Tally. It uses supported product help and the account information available in your current view. If a source is missing or a detail cannot be checked, it should say so and suggest a next step. A service name or billing keyword alone does not prove you pay for it.
+
 ## Understand your spending
 
 Choose **Explain my spending** or ask a question. Tally keeps monthly plan amounts separate from saved invoice amounts, vendor-reported payments and credits. These figures do not establish bank settlement or complete spending coverage. Each currency remains separate.
@@ -35,7 +41,25 @@ This checks available subscription data while Tally is running, with refresh on 
 
 ## Conversation privacy
 
-Messages stay in the app during the session and across in-app navigation. **Clear conversation**, sign-out, a changed account/data scope or refreshing the app clears them. Clearing a conversation does not delete saved originals. The model key stays on the InsForge backend.
+Messages stay in the app during the session and across in-app navigation. **Clear conversation**, sign-out, a changed account/data scope or refreshing the app clears them on that device. Tally also keeps the questions and replies for 90 days after the last message, and never longer than 180 days, so support can review them. Clear asks Tally to delete that copy. Clearing a conversation does not delete saved originals. A copy you chose to save on your account stays until you delete it. The model key stays on the InsForge backend. `gateway.tallyless.com` is a separate usage reader, not this chat.
+
+A separate full-screen chat at [chat.tallyless.com](https://chat.tallyless.com) uses the same sign-in and the same assistant. You can ask how Tally works before you sign in. Your own plans and invoices wait until you sign in. **Clear** removes the thread on that device and asks Tally to delete the stored copy. The same 90-day limit applies. Refreshing the in-app Ask Tally page still clears that page's thread on the device.
+
+## Ask Tally in Slack
+
+Once your Slack workspace admin installs Ask Tally, you can ask questions in a private direct message using your Tally account. You need to belong to the Tally team associated with that Slack workspace and use the same verified email for both accounts.
+
+1. Open [Install & connect → Ask Tally in Slack](https://app.tallyless.com/install?tab=slack) and choose **Open Slack**. In the workspace, find **Ask Tally** under **Apps** and send a message.
+2. Open the link in the reply. Sign in to Tally and choose **Connect Slack**. If the page shows a different email, choose **Use another account**. The link expires after 10 minutes. Send another message to get a new link.
+3. Return to the DM and send your question again. You can follow up in the same DM or in a thread. For example, ask “Where do I review missing invoices?” If a reply points you to an approval, open it in Tally and complete it there.
+
+If Ask Tally is missing from **Apps**, ask your Slack workspace admin whether it has been installed. If you change your Slack email, link your account again with the matching verified Tally email.
+
+To unlink, send `disconnect` in the DM. Slack keeps a separate copy of the messages. Unlinking stops the bot’s account access. Earlier messages follow each service’s retention policy. You can still use [Ask Tally on the web](https://chat.tallyless.com).
+
+## A conversation
+
+Ask Tally remembers the messages already in the open thread, so a short follow-up such as "yes" or "what about storage?" stays on the same subject. Replies stay short. When an answer does not already ask something, it ends with one question. Product answers still quote the help pages they come from. Spending answers still use only the figures Tally already has.
 
 ## Product help and connections
 
