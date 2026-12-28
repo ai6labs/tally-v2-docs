@@ -13,7 +13,7 @@ Open **Settings**, then **Privacy**. Each reader is a switch. Turn a switch off 
 |---|---|---|
 | Look for AI tools on this computer | On | Finds the tools that have usage here. |
 | Read usage logs | On | Reads token counts from the logs your tools write. |
-| Find subscriptions and renewals from your Gmail receipts | Off | Reads Gmail receipts, read-only. Merchant, amount, currency, date, billing period, and attached invoice PDFs are kept. Never the email's text. |
+| Find subscriptions and renewals from your Gmail receipts | Off | Reads Gmail receipts, read-only. Merchant, amount, currency, date, billing period, and attached invoice PDFs are kept. The desktop scan never keeps the email's text. A web scan saves a receipt with no file as a PDF of its email text. |
 | Sync documents and saved invoices to your account | On | Keeps a copy of approved invoice PDFs in private storage in your Tally account while you are signed in. Turn it off to stop new copies; existing copies stay until you choose to delete them. See [Invoices](/invoices). |
 | Discover apps from Gmail sender domains and sign-up subjects | Off | Looks at sender domains and sign-up subjects. It never reads message bodies. |
 | Read browser sign-in cookies and authentication storage | Off | Lets Tally read usage from a browser sign-in. |
@@ -65,7 +65,8 @@ Project names, paths and session details are never uploaded. Billing keys and th
 **Only when you choose:**
 
 - **Sync usage:** off until you turn it on in **Settings**, then **Advanced**, then **Cloud**. It sends half-hour token counts per tool and model, and the cost a tool reports itself, so all your devices show together. Never prompts, code, project names or provider keys.
-- **Gmail:** when you scan, Tally reads your receipts from Google, read-only. The text of your mail stays on this Mac, except the Read with AI snippet below.
+- **Gmail in the desktop app:** when you scan, Tally reads your receipts from Google, read-only. The text of your mail stays on this computer, except the Read with AI snippet below.
+- **Gmail on the web:** the scan runs on Tally's server, read-only. Tally keeps invoice details in your private account. A receipt with no file is saved there as a PDF of its email text.
 - **Read with AI** (off by default): only if you turn on **Allow screenshot import**, tick **Read with AI** and are signed in, Tally sends a short snippet of each candidate email (the sender, the subject, up to 300 characters of text and the attachment names) to the Tally AI service, which passes it to a model to decide whether it is an invoice. A file you press **Read** on is sent the same way. Tally does not store the snippet, the file or the answer.
 - **Billing keys:** Tally asks Anthropic, OpenAI or OpenRouter for your API spend with the key you added.
 - **Plan and limit keys:** when you click **Connect** in **Settings**, then **Connections**, Tally sends one read to that provider with the key you pasted, and saves the key only if the read works. No model request is made. Opening the screen sends nothing. A provider that needs **Use the unofficial endpoint** gets nothing from Tally until you turn that switch on.
