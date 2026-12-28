@@ -41,6 +41,7 @@
         "group": "Working with a team",
         "pages": [
           "team",
+          "team-setup",
           "team-admin",
           "team-member",
           "expense-owner",
