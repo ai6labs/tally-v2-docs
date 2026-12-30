@@ -9,7 +9,9 @@ If Tally's invoice details look wrong or a PDF is missing, compare the source em
 
 ## Gmail is connected, but nothing appears
 
-Check that subscription scanning is enabled and that the run has finished. Recent history is checked before older receipts; an incomplete scan is not a complete empty result. Keep Tally running and online, and use the displayed retry or reconnect action if needed.
+Check that subscription scanning is enabled and that the run has finished. An incomplete scan is not a complete empty result. Keep Tally open and online, and use **Continue scan** or the reconnect action if you see one.
+
+The first web scan covers 95 days. For a yearly plan or an older receipt, choose **Scan the last 400 days** after it finishes.
 
 The separate **Import invoices from Gmail** tool has its own date window and 50-email limit. Increase the window if the receipt is older, or download and [import the original](/importing-invoices). Neither scan covers unlimited history.
 
@@ -21,7 +23,7 @@ Open the provider's billing page, download its invoice and receipt, and import t
 
 ## The invoice link needs sign-in or has expired
 
-Sign in on the provider's own website and obtain a fresh original. Upload that file instead of sharing passwords, cookies or a private sign-in link. Pasting a login page into the public-link importer will not connect that account.
+In **Review**, these rows say **Link expired, request resend** or **Portal login required / manual download**. Sign in on the provider's own website and obtain a fresh original. Upload that file instead of sharing passwords, cookies or a private sign-in link. Pasting a login page into the public-link importer will not connect that account.
 
 ## The amount, currency, date or seats are wrong
 
@@ -30,6 +32,10 @@ For a saved Gmail row, use **Subscriptions → Invoices → Review** to correct 
 Check whether the number is a subtotal, tax, total, credit balance or actual payment. A quantity of 1 may be a parser assumption; it is not proof of one paid seat. Multiple plans, prorations or quantities need checking against the original.
 
 The current saved-invoice review does not provide a complete line-item editor. Keep the original document for details the record cannot represent.
+
+## A receipt is marked Likely not relevant
+
+Tally sets hotel, food and ride receipts aside and leaves them out of your totals. Choose **Relevant** if you want to count one.
 
 ## An invoice and receipt appear twice
 

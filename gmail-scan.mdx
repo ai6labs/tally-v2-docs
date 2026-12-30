@@ -1,27 +1,38 @@
 ---
 title: "Find subscriptions in Gmail"
-description: "Connect Gmail read-only, understand scan progress and history coverage, review detected subscriptions, and manage the saved receipt PDFs on your Mac."
-keywords: [Gmail, email, scan, receipts, progress, reconnect, subscriptions]
+description: "Connect Gmail read-only, choose how far back to scan, understand the labels on what Tally finds, and manage saved receipts."
+keywords: [Gmail, email, scan, receipts, progress, reconnect, subscriptions, spam, trash, household, trial]
 ---
 
-Tally's Gmail subscription scan looks for billing evidence and suggests services to add. Open **Connect → Gmail** to start a scan with read-only access. Use the web app for recent receipts or the Tally app for Mac or Windows to scan further back. Forwarding an invoice to a private address is separate and off until you turn it on. See [Forward invoices](/forward-inbox). A connected inbox or an empty result does not establish that every invoice has been collected.
+Tally's Gmail scan looks for receipts, trials and renewals, and suggests what to add. Choose **Scan Gmail** under **Get started** in the sidebar. Access is read-only. Forwarding an invoice to a private address is separate and off until you turn it on. See [Forward invoices](/forward-inbox). A connected inbox or an empty result does not establish that every invoice has been collected.
 
 ## Start a scan
 
-1. Choose **Scan Gmail** during setup, on Home's scan card, or from **Subscriptions → Add**.
-2. Complete Google sign-in and the requested read-only permission.
-3. Return to Tally. You can use the app while the scan runs.
+1. Choose **Scan Gmail** in the sidebar, or start from setup or **Subscriptions → Add**.
+2. Choose **Connect Gmail** and allow read-only access on Google's page.
+3. Return to Tally. On the web, keep the page open while the scan runs.
 4. Review the results. In your account's inbox, **Approve** saves a finding as the type shown. In the Mac app's own scan, **Add** saves the subscriptions you choose and **Review** opens findings that need checking.
 
 Signing in to Tally with Google does not by itself grant access to Gmail. If Gmail is unavailable in your copy, use [manual entry or imports](/subscriptions).
 
+## How far back it looks
+
+| Where | What it covers |
+| --- | --- |
+| **Web app** | The first scan covers the last 95 days. After it, **Scan the last 400 days** finds yearly plans a shorter scan can miss. |
+| **Tally for Mac or Windows** | The scan on your computer checks the last 90 days first, then older mail back to about a year. |
+
+On the web, the scan searches every Gmail folder, including spam and trash. Mail from those two needs a billing word or an attached invoice before Tally reads it further, and a receipt found in spam always waits for your review. The desktop apps do the same from version 2.5.9.
+
 ## Understand progress
 
-The web setup checks recent receipts. The Mac app can scan older history after the recent pass. This helps find annual plans. Processing is paced, and a large mailbox can take time.
+**On the web**, a scan that is cut off, for example when your phone locks, goes on by itself when Tally is back on screen. If Gmail asks for a short break, Tally waits and then continues. If you see **The scan paused**, choose **Continue scan**. What was already found is saved.
 
-In the Tally app for Mac or Windows, an interrupted scan can resume after Tally restarts or reconnects. Keep Tally running and connected to the internet. After the first scan, Tally checks only for mail that arrived since its last check: when the app opens (at most once a day), once a week while it runs, and whenever you press Rescan. It does not run while your Mac is off.
+If today's scan limit is reached, Tally tells you when scanning can resume.
 
-If a scan is paused, rate-limited or incomplete, retain the findings already shown and follow the retry guidance. A cap or partial history means coverage is incomplete, even if some subscriptions were found. Older receipts can be [imported manually](/importing-invoices).
+**In the desktop app**, an interrupted scan can resume after Tally restarts or reconnects. Keep Tally running and online. After the first scan, Tally checks only mail that arrived since its last check: when the app opens (at most once a day), once a week while it runs, and when you choose **Rescan**. It does not run while your computer is off.
+
+A finished scan does not prove that every invoice was found. You can [import older receipts](/importing-invoices) yourself.
 
 ## Review findings
 
@@ -29,14 +40,37 @@ In your account's inbox, Tally shows how many findings you have decided. See [Re
 
 Compare the merchant, plan, amount, currency, date and billing period with the original email. **Open in Gmail** opens the source message when its reference is available.
 
+### What the labels mean
+
+These labels appear on what a web scan finds.
+
+| Label | What it means |
+| --- | --- |
+| **Trial ends**, **Renews** or **New price from** | The email announces a coming charge. |
+| **Monthly assumed** | The email doesn't say how often you pay. Check it before you approve. |
+| **Possible invoice** | Someone forwarded you this invoice. It stays out of your totals until you approve it. |
+| **Likely not relevant** | It looks like a hotel, food or ride receipt. It stays out of your totals until you choose **Relevant**. |
+| **Household** | A home bill, such as phone, electricity, insurance, parking or school. It is in the same list as your other charges. |
+| **Possible duplicate** | It looks like a charge that is already in the list. |
+| **Amount unclear** | Tally couldn't read the amount for sure. Open the email to check. |
+| **Amount in protected PDF** | The PDF has a password. Open it yourself to see the amount. |
+| **Link expired, request resend** | The invoice link no longer works. Ask the company for a new one. |
+| **Portal login required / manual download** | Sign in on the company's site, download the invoice and [import it](/importing-invoices). |
+
+A card statement email is not a charge. [Import the statement itself](/subscriptions#choose-how-to-add-a-plan) to record what is on it.
+
+An Israeli invoice can also show its VAT amount, allocation number and dealer number. Tally marks an invoice dated more than six months ago. That is only a date check, not tax advice.
+
 Missing history does not mean a service is unused or canceled. A failed-payment notice does not establish a successful payment, and a trial or sign-up email does not establish an active paid plan.
 
-## Saved PDFs
+## Saved receipts
 
-After you agree to the invoice-retention wording, Tally can save PDF attachments from receipts found by the subscription scan on this Mac. Open **Subscriptions → Invoices** to see the saved documents and source emails.
+A web scan saves receipts to your private Tally account. If a receipt has no file, Tally saves its email text as a PDF. Open **Invoices** to see them.
 
-This background collection does not retrieve every invoice hidden behind a billing-portal link. For a public invoice link or a file you downloaded yourself, use [Read invoices](/importing-invoices). If a PDF is missing, see [Troubleshoot invoice scans](/invoice-troubleshooting).
+In the desktop app, Tally saves the PDF files attached to receipts on your computer. Open **Subscriptions → Invoices** to see them with their source emails.
+
+Tally can also fetch some invoices from a link in the email. It does not sign in to billing sites for you. For a public invoice link or a file you downloaded yourself, use [Read invoices](/importing-invoices). If a PDF is missing, see [Troubleshoot invoice scans](/invoice-troubleshooting).
 
 ## Rescan or disconnect
 
-Open **Settings → Email** to rescan or disconnect Gmail. Disconnecting stops future access; retained results and files have separate deletion controls. Review [Privacy](/privacy) before deleting data.
+In the desktop app, open **Settings → Email** to rescan or disconnect Gmail. On the web, choose **Scan Gmail** in the sidebar, then **Scan now** or **Disconnect Gmail**. Disconnecting stops future access; retained results and files have separate deletion controls. Review [Privacy](/privacy) before deleting data.

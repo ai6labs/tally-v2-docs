@@ -5,7 +5,7 @@ description: "Let Claude read your Tally cloud subscriptions and invoices. Each 
 
 You can let Claude answer questions about your subscriptions and invoices. It uses the copy in your Tally cloud, not the files on this Mac.
 
-A screenshot walkthrough is in Tally: **Settings**, then **AI agents**, then **Step-by-step setup guide**. The same guide is at [app.tallyless.com/guides/connect-ai-agents.html](https://app.tallyless.com/guides/connect-ai-agents.html).
+A screenshot walkthrough is in Tally: **Install**, then **Connect your AI**, then **Step-by-step setup guide**. The same guide is at [app.tallyless.com/guides/connect-ai-agents.html](https://app.tallyless.com/guides/connect-ai-agents.html).
 
 MCP (Model Context Protocol) lets an AI app call Tally tools with the permissions you grant. You can start with a read-only connection to ask about subscriptions and missing invoices, then create a separate connection for invoice submissions if you need one.
 
@@ -17,7 +17,7 @@ MCP (Model Context Protocol) lets an AI app call Tally tools with the permission
 
 ## Create a connection
 
-1. Open **Settings**, then **AI agents**.
+1. Open **Install** in the sidebar, then **Connect your AI**. **Settings**, then **Connect your AI** shows the same steps.
 2. Name the connection for the agent and computer, for example `Claude Desktop – laptop`. Create one connection per agent so you can revoke each one separately.
 3. Leave **Allow changes and document uploads** off for read-only access. Turn it on only if the agent should create or edit subscriptions, upload invoices, or delete attached documents. It is told to ask you before each change.
 4. Click **Create connection**.
@@ -44,7 +44,7 @@ A read-only connection shows the tools marked **No** below. Turn on **Allow chan
 |---|---|---|
 | `list_subscriptions` | No | Searches your cloud subscriptions. |
 | `list_discovered_tools` | No | Lists tools you reviewed and saved from Chrome Discover. Older saves without a Discover label appear only in the full subscription list. Your agent cannot see browsing history or unsaved suggestions. |
-| `get_spend_summary` | No | Shows your monthly plan costs by currency. |
+| `get_spend_summary` | No | Shows your monthly plan costs by currency. Paused and ended plans, one-time purchases and top-ups are left out. |
 | `list_documents` | No | Lists the documents attached through the connection. |
 | `get_document` | No | Opens one attached document, up to 5 MB. |
 | `get_invoice_format` | No | Tells the agent how Tally wants an invoice described. |
@@ -54,7 +54,7 @@ A read-only connection shows the tools marked **No** below. Turn on **Allow chan
 | `check_known_invoices` | No | Checks which invoices your team already has, so nothing is fetched twice. A local file is checked by its fingerprint; the file itself is not sent. |
 | `list_agent_activity` | No | Lists your tool activity and saved notes. Owners and admins can also request team activity. |
 | `create_subscription` | Yes | Adds a subscription you asked it to save. |
-| `update_subscription` | Yes | Edits a subscription. |
+| `update_subscription` | Yes | Edits a subscription, including when a trial or plan ends. |
 | `upload_document` | Yes | Attaches a PDF, PNG or JPEG, up to 4 MB, to a subscription. |
 | `delete_document` | Yes | Deletes an attached document you asked it to delete. |
 | `submit_invoice` | Yes | Sends an invoice it read, with the original file up to 4 MB, to **Review**. Works in Claude Desktop and Claude Code with the connector package. |
@@ -64,26 +64,26 @@ A read-only connection shows the tools marked **No** below. Turn on **Allow chan
 
 ## Skills
 
-The connector package and the `tally.mcpb` bundle carry eight skills. Claude picks one when your request matches, or you can name it, for example `/tally-report`.
+The connector package and the `tally.mcpb` bundle carry ten skills. Claude picks one when your request matches, or you can name it, for example `/tally-report`.
 
 | Skill | Use it when |
 |---|---|
 | `tally-connect` | You want to know whether Tally is connected and what the agent may do. Run it first. |
+| `tally-spend-questions` | You have one question: what a tool costs, the monthly plan total, what renews soon or which invoices are missing. |
 | `tally-sort-documents` | You point at a folder, export or inbox dump and want it sorted into invoices, receipts, credit notes, renewal notices and not billing. |
 | `tally-invoices` | You want local invoices read and the ones you pick sent to **Review**. |
 | `tally-collect-invoices` | You want the invoices Tally says are missing found with your AI app's own tools (its Gmail, local files, browser) and sent to **Review**, skipping any your team already has. |
 | `tally-invoice-reconciliation` | You want one month's plans compared with the invoices that cover it. |
-| `tally-subscription-audit` | You want duplicates, renewals in 30 days, plans with no recent receipt and unused seats, with at most three proposed actions. |
+| `tally-find-subscriptions` | You have a bank or card statement, or receipts, and want the subscriptions you may not know about and the trials and renewals that are coming. The statement stays in your AI app. |
+| `tally-subscription-audit` | You want duplicates, trials and renewals in 30 days, plans with no recent receipt and unused seats, with at most three proposed actions. |
 | `tally-usage-efficiency` | You want AI usage for the last 30 days by tool and model against what each plan costs. Needs the local plugin. |
 | `tally-report` | You want a branded report: month close, budget vs actual, software directory, renewal calendar, overlap, cost centres or personal tools. |
 
 ## Everything on one page
 
-In the app, **Install & connect** (`/install`) has every setup path on one page: the Mac download, the Chrome extension preview, MCP, the AI plugin with the one-click bundle and the skills. The page ships inside the Mac app, so it works without the web app.
+In the app, **Install & connect** (`/install`) has every setup path on one page: the desktop apps, connecting your AI, the skills and plugins, Slack and the Chrome extension. It is **Install** in the sidebar. The page ships inside the desktop app, so it works without the web app.
 
 For questions in Slack, use [Ask Tally in Slack](/assistant#ask-tally-in-slack). You link your Tally account from the direct message. MCP tokens are for the Claude connections described in this guide.
-
-A single `tally setup` command that installs the Chrome extension, the Claude Desktop connector, the Claude Code plugin and the skills in one step is planned. It does not exist yet; the design is in the repository under `docs/setup/one-command-setup.md`.
 
 ## Test and revoke
 
