@@ -5,12 +5,27 @@ description: "How Tally finds your AI tools, and how to add billing keys, Gmail 
 
 A connector supplies a specific kind of data to Tally. Open [Connect](https://app.tallyless.com/connect) and choose your workspace. The page has tabs for **Your AI** and **Devices**. In a personal workspace, or as a team owner or admin, you also see **Invoices and payments** and **Admin keys**, and can use **Find a connector** to look up a service. Follow the service's setup card. The card tells you whether to sign in, authorize Gmail, add a reporting key or use the Tally app for Mac or Windows.
 
-<Frame><img src="/images/screens/december/connect.png" alt="Connect with four tabs: Your AI, Devices, Invoices and payments, and Admin keys" /></Frame>
+<Frame><img src="/images/screens/december/connect.png" alt="Connect with the ChatGPT card and four tabs: Your AI, Devices, Invoices and payments, and Admin keys" /></Frame>
 
 - **Invoices and receipts:** Connect Gmail or set up [forwarding](/forward-inbox). For vendor billing pages, use the [Chrome extension preview](/chrome-extension).
 - **Billed API usage and limits:** Choose the provider and follow its credential instructions. Billing and limit permissions vary by provider.
 - **Your computer:** Use the Tally app for Mac or Windows to detect supported local AI tools and read local usage.
 - **Your AI agent:** Set up a separate [MCP connection](/ai-agents) to let Claude work with your Tally account.
+
+## Sign in with ChatGPT
+
+See your ChatGPT plan, limits and Codex tokens in Tally. This works in the Mac and Windows apps from version 2.5.8. On the web, the card links to the apps.
+
+1. Install [Codex](https://developers.openai.com/codex), OpenAI's tool. The sign-in runs through it.
+2. In Tally, open **Connect**, then **Your AI**, and choose **Sign in with ChatGPT**. You can also do this during setup.
+3. Finish signing in on OpenAI's page. The page names Codex.
+
+If you already use Codex with a ChatGPT account, Tally shows it without a new sign-in.
+
+- Tally never sees your password or sign-in token. Codex keeps the sign-in.
+- Your account details are shown on this computer only. Tally does not save or upload them.
+- This does not include what you paid. Add [invoices](/invoices) for that.
+- To remove the sign-in, run `codex logout`. This also signs Codex out. To stop Tally reading it, turn off **Look for AI tools** in [Privacy](/privacy).
 
 ## AI tools on this Mac
 
@@ -41,15 +56,25 @@ If your tools or apps send their requests through a Manifest LLM Gateway, Tally 
 
 ## Gmail receipts
 
-Tally can find your subscriptions in Gmail receipts. Start a scan from first-run setup, from the scan card on Home, or from the **Add** menu on Subscriptions.
+Tally can find your subscriptions in Gmail receipts. Choose **Scan Gmail** in the sidebar, or start from setup or the **Add** menu on Subscriptions. The first web scan covers the last 95 days. [See how scans work](/gmail-scan).
 
 - Access is read-only.
 - Tally keeps the merchant, amount, currency, date and billing period, plus the email's ID for **Open in Gmail**. The desktop scan never stores the email's text. A web scan saves a receipt that has no file as a PDF of its email text.
 - If the receipt has a PDF, Tally saves that file on this Mac. After you add the subscription, a copy also goes to your Tally cloud by default. See [Invoices](/invoices).
-- Nothing is added until you click **Add**.
+- Nothing is added until you choose **Add** or **Approve**.
 - After the first scan, Tally checks for new mail when the Mac app starts and the last check is a day old, then once a week, or when you click **Rescan**. This scan stays on your computer. A scan you start on the web runs on Tally's server instead.
 
 To rescan or disconnect Gmail, open **Settings**, then **Email**.
+
+## Stripe Link purchases
+
+On a Mac, Tally can use your Stripe Link purchases to spot charges that have no invoice. It is off until you turn it on.
+
+1. Install Stripe's tool with `npm install -g @stripe/link-cli`, then restart Tally.
+2. In your personal workspace, open **Connect**, then **Invoices and payments**, and choose **Connect Stripe Link**. Approve access to your Link purchases on Stripe's page.
+3. Turn on **Read Stripe Link purchases**.
+
+Tally reads purchases only. Refunds are not counted as charges, and a purchase is not an invoice, so you still need the document.
 
 ## Statements
 

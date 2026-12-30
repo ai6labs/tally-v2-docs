@@ -13,7 +13,11 @@ Tally reads the logs your AI tools write, but only to count tokens and estimate 
 
 ## Does Tally read my email?
 
-Only if you agree: the first-run choice (**Continue**) or **Scan Gmail**. Access is read-only, and Tally keeps the merchant, amount, currency, date and billing period, plus the email's ID so **Open in Gmail** can show you the receipt. If the receipt has a PDF, that file is saved too. The desktop scan never stores the email's text. On the web, a receipt with no file is saved to your private account as a PDF of its email text.
+Only if you connect Gmail. Access is read-only, and Tally keeps the merchant, amount, currency, date and billing period, plus the email's ID so **Open in Gmail** can show you the receipt. If the receipt has a PDF, that file is saved too. The desktop scan never stores the email's text. On the web, an AI service reads likely billing emails to find prices and dates, and a receipt with no file is saved to your private account as a PDF of its email text. See [Privacy](/privacy#what-leaves-your-mac).
+
+## Does Tally look in spam and trash?
+
+Yes, on the web, and in the desktop apps from version 2.5.9. Some real bills end up there. Tally reads further only when that mail has a billing word or an attached invoice, and a receipt from spam always waits for your review. See [Find subscriptions in Gmail](/gmail-scan#how-far-back-it-looks).
 
 ## Why is the month total different from my estimated usage?
 
@@ -45,7 +49,7 @@ Use **Run setup again** in **Settings › Local data** to keep your data, or run
 
 ## Why does Tally not offer the new version?
 
-The updater reads the public releases page, not the private source repository. The newest published beta is **v2.4.1-beta.5**, and the latest stable download is **v2.4.0**. A build that was not published there, including **v2.4.1-beta.6**, is not offered. See [Updates](/updates) and [Install Tally](/install).
+Releases are private for now, so the updater built into the Mac app can't see them. Download the current version from [Install & connect](https://app.tallyless.com/install) and install it over the old one. Your data stays. See [Updates](/updates).
 
 ## Is there a Windows or Linux version?
 
@@ -71,7 +75,7 @@ On this Mac, under `.tally/tracker/invoices/`, after a Gmail scan finds a PDF. A
 
 ## How do I let Claude read my Tally data?
 
-Open **Settings**, then **AI agents**, and create a connection. The token is shown once, lasts 30 days, and is one connection per agent. See [Connect an AI agent](/ai-agents).
+Open **Install**, then **Connect your AI**, and create access. The token is shown once, lasts 30 days, and is one connection per agent. See [Connect an AI agent](/ai-agents).
 
 ## Does Tally work without an internet connection?
 
